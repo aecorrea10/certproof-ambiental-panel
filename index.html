@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f3a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CertProof Ambiental">
+  <title>CertProof Ambiental</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="panel">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5M5 3v4h4M19 21v-4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div id="gate" class="gate" hidden>
+    <div class="gate-card">
+      <div class="brand-mark big">CP</div>
+      <h1>Acceso vencido</h1>
+      <p id="gate-text">El acceso a esta demostración terminó. Pedí un nuevo enlace a quien te lo compartió.</p>
+    </div>
+  </div>
+
+  <div id="welcome" class="welcome" hidden>
+    <div class="welcome-body">
+      <div class="welcome-art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-mark big">CP</div>
+      <h1>CertProof Ambiental</h1>
+      <p>Evidencia de campo con cadena de custodia para limpieza territorial, residuos y remediación.</p>
+      <ul class="welcome-points">
+        <li><svg><use href="#i-camera"/></svg>Captura guiada con cámara, sin galería</li>
+        <li><svg><use href="#i-sync"/></svg>Funciona sin señal y sincroniza después</li>
+        <li><svg><use href="#i-shield"/></svg>Huella SHA-256 y revisión humana registrada</li>
+      </ul>
+      <p id="access-note" class="access-note" hidden></p>
+      <button id="welcome-field" class="btn primary block">Entrar a la app de campo</button>
+      <button id="welcome-panel" class="btn light block">Ver el panel de control</button>
+      <small>Datos de desarrollo · no operativos</small>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">CP</span><div><strong>CertProof</strong><small>Ambiental</small></div></div>
+      <p class="demo-label">Datos de desarrollo · no operativos</p>
+      <nav aria-label="Navegación principal">
+        <p class="nav-group">Panel</p>
+        <button class="nav-item active" data-view="operation"><svg><use href="#i-map"/></svg>Operación territorial</button>
+        <button class="nav-item" data-view="dossier"><svg><use href="#i-file"/></svg>Expediente</button>
+        <button class="nav-item" data-view="review"><svg><use href="#i-shield"/></svg>Bandeja de revisión<span id="nav-review-badge" class="nav-badge" hidden>1</span></button>
+        <p class="nav-group">App de campo</p>
+        <button class="nav-item" data-view="mobile-orders"><svg><use href="#i-list"/></svg>Mis órdenes</button>
+        <button class="nav-item" data-view="mobile-execute"><svg><use href="#i-camera"/></svg>Ejecutar orden</button>
+        <button class="nav-item" data-view="mobile-sync"><svg><use href="#i-sync"/></svg>Revisar y sincronizar</button>
+      </nav>
+      <div class="sidebar-note"><strong>Alcance del prototipo</strong><p>No sustituye SIMEL, manifiestos, certificados, laboratorios, profesionales habilitados ni decisiones de ACUMAR. GPS externo y satélite no están integrados.</p></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="topbar-title"><p class="eyebrow">Piloto territorial · entorno de desarrollo</p><h1 id="view-title">Operación territorial</h1></div>
+        <div class="top-actions">
+          <button id="connectivity" class="connectivity offline" aria-live="polite"><span></span><b>Sin conexión</b></button>
+          <button id="mode-switch" class="btn ghost"><svg><use href="#i-phone"/></svg><span>App de campo</span></button>
+          <button id="reset-demo" class="btn ghost">Reiniciar</button>
+        </div>
+      </header>
+
+      <section id="operation" class="view active">
+        <div class="hero">
+          <div><p class="eyebrow">Control territorial</p><h2>Qué intervenir, qué vence y qué requiere decisión.</h2><p class="lead">Mapa esquemático y órdenes ficticias. Ninguna coordenada corresponde a una operación real.</p></div>
+          <button id="create-order" class="btn primary">Crear orden de ejemplo</button>
+        </div>
+        <div id="kpis" class="kpis"></div>
+        <div class="territorial-grid">
+          <article class="card map-card">
+            <div class="card-head"><div><h3>Mapa de puntos</h3><small>Cuenca esquemática · tocá un punto</small></div><div class="map-legend"><span><i class="dot critical"></i>Crítico</span><span><i class="dot high"></i>Alto</span><span><i class="dot medium"></i>Medio</span></div></div>
+            <div id="map" class="map-grid" aria-label="Mapa territorial esquemático"></div>
+          </article>
+          <article class="card orders-panel">
+            <div class="card-head"><div><h3>Órdenes por prioridad</h3><small id="order-count">0 órdenes</small></div></div>
+            <div class="filters" aria-label="Filtros de órdenes">
+              <label class="search"><svg><use href="#i-search"/></svg><input id="order-search" type="search" placeholder="Buscar punto u orden"></label>
+              <select id="status-filter" aria-label="Estado"><option value="all">Todos los estados</option><option value="planned">Planificada</option><option value="assigned">Asignada</option><option value="in_progress">En ejecución</option><option value="ready_for_review">Lista para revisión</option><option value="approved">Aprobada</option></select>
+              <select id="jurisdiction-filter" aria-label="Jurisdicción"><option value="all">Todas las jurisdicciones</option><option value="AR-B">Buenos Aires</option><option value="AR-C">CABA</option></select>
+              <select id="sla-filter" aria-label="Vencimiento"><option value="all">Cualquier vencimiento</option><option value="today">Vence hoy</option><option value="risk">En riesgo</option></select>
+            </div>
+            <div id="order-list" class="order-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="mobile-orders" class="view mobile-view">
+        <div class="phone-stage">
+          <div class="phone-shell">
+            <div class="phone-status"><span class="clock">08:42</span><b class="net offline">Sin señal</b></div>
+            <header class="phone-head"><p>Cuadrilla demo · turno mañana</p><h2>Mis órdenes</h2><span>Prioridad, vencimiento y avance de cada punto.</span></header>
+            <div id="day-progress" class="day-progress"></div>
+            <div id="mobile-order-list" class="mobile-order-list"></div>
+            <div class="phone-note"><svg><use href="#i-shield"/></svg>La orden y la evidencia quedan disponibles sin conexión.</div>
+          </div>
+          <aside class="stage-note"><p class="eyebrow">App de campo</p><h3>Lo que ve la cuadrilla</h3><p>Sólo sus órdenes del turno, ordenadas por urgencia. Todo se guarda en el teléfono primero.</p></aside>
+        </div>
+      </section>
+
+      <section id="mobile-execute" class="view mobile-view">
+        <div class="phone-stage">
+          <div class="phone-shell capture-phone">
+            <div class="phone-status"><button class="back" data-view="mobile-orders" aria-label="Volver a mis órdenes"><svg><use href="#i-back"/></svg></button><b class="net offline">Sin señal</b></div>
+            <header class="phone-head compact"><p id="exec-order-id">OA-ACU-2026-041</p><h2>Ejecutar orden</h2><span id="exec-order-point">Punto demo Ribera Sur · vence hoy 17:00</span></header>
+            <div id="exec-progress" class="exec-progress"></div>
+            <div class="gps-card"><span class="gps-icon"><svg><use href="#i-pin"/></svg></span><div><strong>GPS del dispositivo</strong><p>Precisión estimada: 14 m · no bloquea la captura</p></div><span class="source-tag">observed</span></div>
+            <div class="capture-checklist">
+              <div class="check-row" data-row="before"><span id="before-check" class="check pending">1</span><div class="thumb" id="before-thumb"></div><div class="check-text"><strong>Antes de intervenir</strong><small>Foto general del punto</small></div><button class="camera-action" data-category="before">Usar cámara</button></div>
+              <div class="check-row" data-row="during"><span id="during-check" class="check pending">2</span><div class="thumb" id="during-thumb"></div><div class="check-text"><strong>Durante la limpieza</strong><small>Retiro o carga observada</small></div><button class="camera-action" data-category="during">Usar cámara</button></div>
+              <div class="check-row" data-row="after"><span id="after-check" class="check pending">3</span><div class="thumb" id="after-thumb"></div><div class="check-text"><strong>Después de intervenir</strong><small>Foto final requerida</small></div><button class="camera-action" data-category="after">Usar cámara</button></div>
+            </div>
+            <div class="capture-disclaimer">La demo simula la cámara. La versión Android de producción no admite galería para evidencia primaria.</div>
+            <button id="review-capture" class="phone-primary">Revisar evidencia</button>
+          </div>
+          <aside class="stage-note"><p class="eyebrow">Captura</p><h3>Sin atajos</h3><p>Cada foto sale de la cámara, se calcula su huella SHA-256 en el teléfono y entra en una cola que no se borra.</p></aside>
+        </div>
+      </section>
+
+      <section id="mobile-sync" class="view mobile-view">
+        <div class="phone-stage">
+          <div class="phone-shell">
+            <div class="phone-status"><button class="back" data-view="mobile-execute" aria-label="Volver a la captura"><svg><use href="#i-back"/></svg></button><b class="net offline">Sin señal</b></div>
+            <header class="phone-head compact"><p>OA-ACU-2026-041</p><h2>Revisar y sincronizar</h2><span>La captura no se pierde si no hay red.</span></header>
+            <div id="completeness" class="completeness"></div>
+            <div class="queue-head"><h3>Cola persistente</h3><span id="queue-count">0 archivos</span></div>
+            <div id="sync-queue" class="sync-queue"></div>
+            <div id="sync-message" class="sync-message">Conectá el dispositivo cuando sea posible. Podés seguir trabajando.</div>
+            <button id="sync-button" class="phone-primary">Sincronizar cuando haya conexión</button>
+          </div>
+          <aside class="stage-note"><p class="eyebrow">Sincronización</p><h3>Subir no es certificar</h3><p>Al subir, la evidencia queda esperando que el servidor recalcule las huellas. Nunca se muestra como verificada antes de esa respuesta.</p></aside>
+        </div>
+      </section>
+
+      <section id="dossier" class="view">
+        <div class="hero">
+          <div><p class="eyebrow">Expediente de orden</p><h2>OA-ACU-2026-041 · Punto demo Ribera Sur</h2><p class="lead">Lectura humana primero; integridad y procedencia siempre visibles.</p></div>
+          <span id="dossier-status" class="status assigned">Asignada</span>
+        </div>
+        <div class="dossier-layout">
+          <article class="card timeline-card"><h3>Línea de tiempo</h3><div id="timeline" class="timeline"></div></article>
+          <article class="card evidence-card">
+            <div class="card-head"><h3>Evidencia</h3><span class="pill muted">No certificada</span></div>
+            <div id="evidence-list" class="evidence-list"></div>
+            <div class="context-box"><strong>Fuentes externas</strong><p>GPS de flota: pendiente de autorización · Satélite: sin escena asociada.</p><small>Estas fuentes sólo aportarán contexto de revisión.</small></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="review" class="view">
+        <div class="hero">
+          <div><p class="eyebrow">Bandeja de revisión</p><h2>Decidir sin modificar la evidencia.</h2><p class="lead">Aprobar, observar o pedir complemento crea un registro nuevo, append-only.</p></div>
+          <span id="review-count" class="pill amber">Sin pendientes</span>
+        </div>
+        <div class="review-layout">
+          <article class="card review-summary">
+            <div class="card-head"><div><p class="eyebrow">Orden prioritaria</p><h3>OA-ACU-2026-041</h3></div><span id="review-status" class="status pending">Pendiente de campo</span></div>
+            <dl class="facts"><div><dt>Punto</dt><dd>Ribera Sur · demo</dd></div><div><dt>Jurisdicción</dt><dd>Buenos Aires · ficticia</dd></div><div><dt>Prestador</dt><dd>Cuadrilla Desarrollo 01</dd></div><div><dt>Vence</dt><dd>Hoy · 17:00</dd></div></dl>
+            <div id="review-strip" class="review-strip"></div>
+            <div id="review-evidence-summary" class="review-evidence-summary"></div>
+            <button class="btn ghost block" data-view="dossier">Abrir expediente completo</button>
+          </article>
+          <article class="card decision-card">
+            <h3>Registrar decisión</h3>
+            <p class="muted-text">La decisión es una evaluación humana separada y no altera los archivos.</p>
+            <div class="chips" id="reason-chips">
+              <button type="button" data-reason="Las tres etapas están completas y el punto se observa despejado en la foto final.">Etapas completas</button>
+              <button type="button" data-reason="La foto final no muestra el sector norte del punto. Se pide una toma complementaria.">Falta un sector</button>
+              <button type="button" data-reason="La precisión del GPS supera 25 m. Se observa la ubicación para control en la próxima visita.">GPS impreciso</button>
+            </div>
+            <label for="decision-reason">Motivo obligatorio</label>
+            <textarea id="decision-reason" rows="4" placeholder="Explicá el fundamento y el complemento requerido…"></textarea>
+            <div id="reason-error" class="error" hidden>Ingresá un motivo antes de registrar la decisión.</div>
+            <div class="decision-actions"><button data-decision="observed" class="btn ghost">Observar</button><button data-decision="supplement_requested" class="btn amber">Pedir complemento</button><button data-decision="approved" class="btn primary">Aprobar</button></div>
+            <h4>Registro de decisiones</h4>
+            <div id="decision-log" class="decision-log"><p>Sin decisiones registradas.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="tabbar" aria-label="App de campo">
+    <button data-view="mobile-orders" class="tab"><svg><use href="#i-list"/></svg><span>Órdenes</span></button>
+    <button data-view="mobile-execute" class="tab"><svg><use href="#i-camera"/></svg><span>Captura</span></button>
+    <button data-view="mobile-sync" class="tab"><svg><use href="#i-sync"/></svg><span>Sincronizar</span><i id="tab-queue" hidden>0</i></button>
+    <button data-view="review" class="tab"><svg><use href="#i-shield"/></svg><span>Revisión</span></button>
+  </nav>
+
+  <div id="camera" class="camera" hidden>
+    <div class="camera-top"><button id="camera-close" class="camera-pill">Cancelar</button><b id="camera-label" class="camera-pill">Antes de intervenir</b></div>
+    <div id="camera-view" class="camera-view"></div>
+    <div class="camera-grid" aria-hidden="true"></div>
+    <div class="camera-bottom"><p>Encuadrá el punto completo. Evitá rostros y patentes.</p><button id="shutter" class="shutter" aria-label="Tomar foto"><span></span></button></div>
+    <div id="flash" class="flash"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
