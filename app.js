@@ -549,7 +549,7 @@
     showView(isPhone() ? 'mobile-orders' : 'operation');
   }
 
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !ACCESS_UNTIL) {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* optional offline cache */ });
   }
 })();
