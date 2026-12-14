@@ -538,6 +538,39 @@
   $('#welcome-panel').addEventListener('click', () => { store.set(WELCOME_KEY, '1'); $('#welcome').hidden = true; showView('operation'); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !$('#camera').hidden) closeCamera(); });
 
+
+  // ---------- install on this computer ----------
+  const INSTALL_SKIP_KEY = 'certproof-ambiental-install-skip';
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; });
+  const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const browserKind = () => {
+    const ua = navigator.userAgent;
+    if (/Firefox\//.test(ua)) return 'firefox';
+    if (/Edg\/|Chrome\/|Chromium\//.test(ua)) return 'chromium';
+    if (/Safari\//.test(ua)) return 'safari';
+    return 'other';
+  };
+  function installHint(html) { const hint = $('#install-hint'); hint.innerHTML = html; hint.hidden = false; }
+  function leaveInstall() { $('#install').hidden = true; if (!store.get(WELCOME_KEY)) $('#welcome').hidden = false; }
+  async function installApp() {
+    if (installPrompt) {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice.catch(() => ({ outcome: 'dismissed' }));
+      installPrompt = null;
+      if (choice.outcome === 'accepted') installHint('<b>Listo.</b> El panel quedó instalado. A partir de ahora abrilo desde su ícono.');
+      else installHint('No se instaló. Podés volver a tocar el botón cuando quieras.');
+      return;
+    }
+    const kind = browserKind();
+    if (kind === 'safari') installHint('En la barra de menú de arriba, tocá <b>Archivo</b> y después <b>Agregar al Dock</b>. Queda el ícono en el Dock.');
+    else if (kind === 'chromium') installHint('Si ya lo instalaste, abrilo desde su ícono. Si no, tocá el ícono <b>Instalar</b> que aparece a la derecha de la barra de direcciones.');
+    else installHint('Este navegador no permite instalarlo. Abrí este mismo enlace en <b>Google Chrome</b>, <b>Microsoft Edge</b> o <b>Safari</b>.');
+  }
+  window.addEventListener('appinstalled', () => installHint('<b>Listo.</b> El panel quedó instalado. A partir de ahora abrilo desde su ícono.'));
+  $('#install-btn').addEventListener('click', installApp);
+  $('#install-skip').addEventListener('click', () => { store.set(INSTALL_SKIP_KEY, '1'); leaveInstall(); });
+
   function tickClock() { $$('.clock').forEach((element) => { element.textContent = nowLabel(); }); }
 
   // ---------- boot ----------
@@ -545,7 +578,8 @@
   tickClock();
   setInterval(tickClock, 30000);
   if (checkAccess()) {
-    if (!store.get(WELCOME_KEY)) $('#welcome').hidden = false;
+    if (!isInstalled() && !isPhone() && !store.get(INSTALL_SKIP_KEY)) $('#install').hidden = false;
+    else if (!store.get(WELCOME_KEY)) $('#welcome').hidden = false;
     showView(isPhone() ? 'mobile-orders' : 'operation');
   }
 

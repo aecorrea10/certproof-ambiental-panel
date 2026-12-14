@@ -361,3 +361,8 @@ textarea:focus { border-color: var(--forest-3); box-shadow: 0 0 0 3px rgba(44,12
   .tab i { position: absolute; top: 2px; left: calc(50% + 8px); min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--risk); color: #fff; font-size: 10.5px; font-style: normal; line-height: 18px; }
   .toast { bottom: calc(96px + var(--safe-bottom)); }
 }
+
+/* Install screen */
+.install-btn { font-size: 18px; padding: 18px 20px; margin-bottom: 12px; }
+.install-hint { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #fff; font-size: 15px; line-height: 1.45; text-align: left; }
+.install-hint b { color: var(--lime); }

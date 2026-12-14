@@ -10,6 +10,7 @@
   <title>CertProof Ambiental</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-mode="panel">
@@ -33,6 +34,19 @@
       <div class="brand-mark big">CP</div>
       <h1>Acceso vencido</h1>
       <p id="gate-text">El acceso a esta demostración terminó. Pedí un nuevo enlace a quien te lo compartió.</p>
+    </div>
+  </div>
+
+  <div id="install" class="welcome" hidden>
+    <div class="welcome-body">
+      <div class="welcome-art" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="brand-mark big">CP</div>
+      <h1>Panel de CertProof Ambiental</h1>
+      <p>Instalalo en esta computadora. Queda un ícono para abrirlo cuando quieras, como cualquier programa.</p>
+      <button id="install-btn" class="btn primary block install-btn">Instalar en esta computadora</button>
+      <p id="install-hint" class="install-hint" role="status" hidden></p>
+      <button id="install-skip" class="btn light block">Usar sin instalar</button>
+      <small>Funciona en Windows y en Mac.</small>
     </div>
   </div>
 
